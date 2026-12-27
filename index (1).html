@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AjizzZone</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins&family=Orbitron&family=Press+Start+2P&family=Dancing+Script&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+  h1,h2,.top b{font-family:'Orbitron',sans-serif;letter-spacing:1px}
+  h2 span{font-family:inherit}
+  
+body{background:#050505;color:#fff;padding:16px 16px 40px}
+  body{
+  background:
+    radial-gradient(circle at top right, rgba(0,230,118,.22), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(192,192,192,.14), transparent 45%),
+    #050505;
+  min-height:100vh;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:38px 38px;
+}
+svg{width:26px;height:26px;stroke:#00e676;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:#c0c0c0}
+.card{background:#101010;border:1px solid #3a3a3a;border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 0 0 1px rgba(192,192,192,.08)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.left{display:flex;align-items:center;gap:14px}
+.ic{width:56px;height:56px;border-radius:16px;background:#062b16;border:1px solid #14532d;display:flex;align-items:center;justify-content:center;flex:none}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#00e676,#00b248);color:#fff;font-weight:bold;font-size:16px}
+input{width:100%;padding:15px;border:1px solid #4a4a4a;border-radius:14px;background:#0a0a0a;color:#fff;font-size:16px;outline:none}
+input::placeholder{color:#9a9a9a}
+#login{position:fixed;inset:0;background:#050505;z-index:9;overflow:auto;padding:26px 16px}
+#login h1{color:#fff;text-align:center;text-transform:uppercase;font-family:'astera',sans-serif;letter-spacing:3px;margin-bottom:20px}
+#login h1 span{color:#00e676;font-family:'Astera',sans-serif;font-weight:400}
+#login h2{color:#fff;text-align:center;text-transform:uppercase;font-family:'Astera',sans-serif;font-weight:400;letter-spacing:3px;margin-bottom:20px}
+#login input{margin-bottom:12px}
+#salah{color:#ff5555;text-align:center;margin-top:12px;height:20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border:1px solid #3a3a3a;border-radius:999px;background:#101010;margin-bottom:16px}
+.top svg{stroke:#e8e8e8}
+.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#00e676,#ffffff);color:#063d22;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;flex:none;border:2px solid #c0c0c0}
+h2.sec{font-size:23px;margin:24px 0 14px;color:#fff}
+h2.sec span{color:#00e676}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#0a0a0a;border:1px solid #3a3a3a;border-radius:18px;padding:18px;min-height:104px;color:#fff}
+.tile svg{margin-bottom:14px}
+.list{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #2a2a2a}
+.list:last-child{border:0;padding-bottom:2px}
+.chev{color:#c0c0c0;font-size:24px}
+.chatBtn{margin-top:12px;background:#062b16;border:1px solid #00c853;color:#fff}
+.silver{color:#c0c0c0}
+#introVideo{width:100%!important;height:100dvh!important;object-fit:contain!important;object-position:center;background:#000}
+  #intro,#introOverlay,.intro{position:fixed!important;inset:0!important;z-index:9999!important;overflow:hidden!important}
+  #introVideo{position:fixed!important;inset:0!important;z-index:9998!important}
+#skipBtn{z-index:9999!important}
+</style>
+  <link href="https://fonts.cdnfonts.com/css/astera" rel="stylesheet">
+</head>
+<body>
+<video id="introVideo" src="intro.mp4" playsinline style="display:none;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:999;background:#000"></video>
+  <button id="skipBtn" style="display:none;position:fixed;top:20px;right:20px;width:auto;z-index:1000;background:rgba(0,0,0,.6);color:#00e676;border:1px solid #00e676;padding:10px 22px;border-radius:20px;font-family:'Astera'">SKIP »</button>
+<div id="login">
+  <h1>Ajizz<span>Zone</span></h1>
+  <div class="card">
+    <h2 style="text-align:center;margin-bottom:18px">Login</h2>
+    <video src="banner.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;border-radius:18px;margin-bottom:18px"></video>
+    <audio id="loginSong" src="lagu.mp3" loop></audio>
+   <button type="button" id="songBtn" onclick="toggleSong()" style="display:flex;align-items:center;gap:7px;margin:0 auto 14px;padding:7px 14px;border:1px solid #00e676;border-radius:999px;background:#111;color:#00e676;font-size:12px;font-weight:700"><svg id="songIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Kutetap Menanti - Nikita Willy</button>
+    <input id="usn" placeholder="Username">
+    <input id="pw" type="password" placeholder="Password">
+    <label style="display:flex;align-items:center;gap:8px;margin:10px 0;color:#ccc;font-size:14px"><input type="checkbox" id="ingat" style="width:auto;accent-color:#00e676"> Ingat Saya</label>
+<script>if(localStorage.getItem('savedUsn')){document.getElementById('usn').value=localStorage.getItem('savedUsn');document.getElementById('pw').value=localStorage.getItem('savedPw');document.getElementById('ingat').checked=true}</script>
+        <button onclick="login()">Login →</button>
+    <div id="salah"></div>
+    <p style="text-align:center;margin:16px 0" class="muted">— atau —</p>
+    <button style="background:#1a1a1a;border:1px solid #c0c0c0" onclick="bukaDaftar()">Daftar Akun</button>
+  </div>
+
+  <div class="card" id="formDaftar" style="display:none">
+    <h2 style="text-align:center;margin-bottom:18px">Daftar</h2>
+    <input id="usnBaru" placeholder="Username baru">
+    <input id="pwBaru" type="password" placeholder="Password baru">
+    <input id="refBaru" placeholder="Kode referral (opsional)">
+    <button onclick="daftar()">Buat Akun</button>
+    <div id="salahDaftar" style="color:#ff5555;text-align:center;margin-top:12px;height:20px"></div>
+    <p style="text-align:center;margin-top:8px" class="muted" onclick="tutupDaftar()">Sudah punya akun? <span style="color:#00e676">Login</span></p>
+  </div>
+  <p style="text-align:center" class="silver">AjizzZone · Dibuat oleh ajizz</p>
+</div>
+
+<div class="top">
+  <svg  onclick="bukaMenu()" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <b style="font-size:19px">Home</b>
+  <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20a2 2 0 0 0 4 0"/></svg>
+</div>
+
+<div class="card row">
+  <div class="left">
+    <div class="avatar" id="avatar">A</div>
+<div><h2 id="nama">ajizz</h2><p class="muted" id="role" style="margin-top:6px">Member</p></div>
+    <span id="devIcon" style="display:none;width:0;height:0;margin-left:-68px;margin-top:-19px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 12-8.4 8.4a1 1 0 1 1-3-3L12 9"/>
+        <path d="m18 15 4-4"/>
+        <path d="M21.5 11.5 19.6 9.6A2 2 0 0 1 19 8.2V7l-2.3-2.3a6 6 0 0 0-4.2-1.8L9 3l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6l1.9 1.9"/>
+        </svg></span></div>
+<span id="verified" style="margin-left:-122px;margin-top:-32px;display:none;width:20px;height:20px;flex:none">
+<svg width="20" height="20" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" fill="#22d3ee"/>
+  <path d="M8 12.5l2.5 2.5L16 9.5" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span></div>
+  <span class="chev">></span></div>
+<div class="card">
+<h2 style="margin-bottom:10px">Global <span>Chat</span></h2>
+<div id="chatBox" style="height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+<div style="display:flex;gap:8px">
+<input id="chatInput" placeholder="Ketik pesan..." style="flex:1;margin:0">
+<button onclick="kirimChat()" style="width:auto;padding:0 18px">Kirim</button>
+</div>
+</div>
+  
+<h2 class="sec">Now <span>Playing</span></h2>
+<div class="card row">
+  <div class="left">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+    <div><b>Belum ada lagu</b><p class="muted" style="margin-top:4px">Buka Music Player</p></div>
+  </div>
+  <span class="chev">›</span>
+</div>
+  <h2 class="sec">Story</h2>
+<div id="storyBar" style="display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px"></div>
+<input type="file" id="storyFile" accept="image/*,video/*" hidden>
+<div id="storyView" style="display:none;position:fixed;inset:0;background:#000;z-index:9997;align-items:center;justify-content:center" onclick="this.style.display='none'"></div>
+
+<h2 class="sec">Quick <span>Action</span></h2>
+
+<div class="quick-grid">
+  <div class="quick-card" onclick="bukaDaily()">
+    <div class="quick-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </div>
+    <b>Daily Login</b>
+    <small>Absen tiap hari</small>
+  </div>
+
+ <div class="quick-card" onclick="alert('API Key coming soon')">
+  <div class="quick-icon">
+    <svg viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+  </div>
+  <b>API Key</b>
+  <small>Coming soon</small>
+ </div>
+
+  <div class="quick-card">
+    <div class="quick-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <b>Referral</b>
+    <small>Undang teman</small>
+  </div>
+</div>
+    <div class="donasi-btn" onclick="document.getElementById('donasi').style.display='flex'">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 21s-7-4.6-9.5-9C.9 8.9 2.6 5 6.1 5c2 0 3.4 1.1 4.2 2.3h3.4C14.5 6.1 15.9 5 17.9 5c3.5 0 5.2 3.9 3.6 7C19 16.4 12 21 12 21z" transform="scale(0.9) translate(1.3,0)"/></svg>
+<b>Donasi</b>
+    </div>
+  <div class="list">
+    <div class="left">
+      <div class="ic"><svg width="28" height="28" viewBox="-1 -1 26 26" fill="none" stroke="#2ee66b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+<path d="M3 6h18"/>
+<path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg></div>
+      <b>Toko</b>
+    </div><span class="chev">›</span>
+  </div>
+
+  <div class="list">
+    <div class="left">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11" r="1" fill="#00e676"/><circle cx="18.5" cy="13.5" r="1" fill="#00e676"/></svg></div>
+      <b>Games</b>
+    </div><span class="chev">›</span>
+  </div>
+
+<div class="list" onclick="go('lapor')">
+<div class="left">
+<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 8V4M12 20v-4M8 12H4M20 12h-4M9.2 9.2L6.4 6.4M17.6 17.6l-2.8-2.8M14.8 9.2l2.8-2.8M6.4 17.6l2.8-2.8"/><circle cx="12" cy="3" r="1.3"/><circle cx="12" cy="21" r="1.3"/><circle cx="3" cy="12" r="1.3"/><circle cx="21" cy="12" r="1.3"/><circle cx="5.5" cy="5.5" r="1.3"/><circle cx="18.5" cy="18.5" r="1.3"/><circle cx="18.5" cy="5.5" r="1.3"/><circle cx="5.5" cy="18.5" r="1.3"/></svg></div>
+<b>Lapor</b>
+</div><span class="chev">></span>
+</div>
+
+<div class="list" onclick="bukaPengaturan()">
+    <div class="left">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <b>Pengaturan</b>
+    </div><span class="chev">›</span>
+  </div>
+</div>
+
+<div class="list" id="menuDev" onclick="bukaMenuDev()" style="display:none"><div class="left"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5" fill="#fff" stroke="none"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="10"/><line x1="5" y1="5" x2="19" y2="19"/></svg></div><b>Menu Developer</b></div><span class="chev">›</span></div>
+
+<h2 class="sec">Redeem</h2>
+<div class="card">
+  <input id="kode" placeholder="Enter code">
+  <button style="margin-top:12px;border-radius:999px" onclick="redeem()">Redeem</button>
+  <p id="hasil" style="text-align:center;margin-top:12px"></p>
+</div>
+<div style="display:flex;gap:12px;margin-top:14px">
+<div class="card" style="flex:1;margin:0">
+<div style="display:flex;align-items:center;gap:6px;font-size:13px;opacity:.7">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+Total users</div>
+<div id="totalUser" style="font-size:22px;font-weight:bold;margin-top:6px">...</div>
+</div>
+<div class="card" style="flex:1;margin:0">
+<div style="display:flex;align-items:center;gap:6px;font-size:13px;opacity:.7">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+Online</div>
+<div id="onlineUser" style="font-size:22px;font-weight:bold;margin-top:6px">...</div>
+</div>
+</div>
+<script>
+let akun = [
+  { usn: 'ajizz', pw: 'dev', role: 'Developer' },
+  ...JSON.parse(localStorage.getItem('akunBaru') || '[]')
+];
+  
+
+function login(){
+  const usn = document.getElementById('usn').value;
+  const pw = document.getElementById('pw').value;
+
+  const ketemu = akun.find(a => a.usn === usn && a.pw === pw);
+
+  if(ketemu){
+    localStorage.setItem('userLogin', ketemu.usn);
+        document.getElementById('nama').textContent = usn;
+    document.getElementById('avatar').textContent = usn[0].toUpperCase();
+    let r=document.getElementById('role'),dev=ketemu.role==='Developer';r.textContent=ketemu.role.toUpperCase();r.style.cssText='display:inline-block;padding:5px 16px;border-radius:99px;font-weight:900;font-size:12px;letter-spacing:1.5px;color:'+(dev?'#ff4d6d;background:linear-gradient(45deg,#3d000a,#59000f);box-shadow:0 0 14px rgba(164,19,60,.55);border:1px solid #a4133c':'#fff;background:#333');
+    document.getElementById('login').style.display = 'none';
+    let ls=document.getElementById('loginSong');ls.pause();setTimeout(()=>ls.pause(),500);
+    if(document.getElementById('ingat').checked){localStorage.setItem('savedUsn',document.getElementById('usn').value);localStorage.setItem('savedPw',document.getElementById('pw').value)}else{localStorage.removeItem('savedUsn');localStorage.removeItem('savedPw')}
+    const v=document.getElementById('introVideo'),s=document.getElementById('skipBtn');v.style.display='block';s.style.display='block';v.play();const end=()=>{v.pause();v.style.display='none';s.style.display='none'};v.onended=end;s.onclick=end;
+  }else{
+    document.getElementById('salah').textContent = 'Username atau password salah';
+  }
+}
+  function bukaDaftar(){
+  document.getElementById('formDaftar').style.display = 'block';
+  document.getElementById('formDaftar').scrollIntoView();
+}
+function tutupDaftar(){
+  document.getElementById('formDaftar').style.display = 'none';
+}
+function daftar(){
+  const usn = document.getElementById('usnBaru').value.trim();
+  const pw = document.getElementById('pwBaru').value;
+  const salah = document.getElementById('salahDaftar');
+
+  if(!usn || !pw){
+    salah.textContent = 'Username sama password isi dulu';
+    return;
+  }
+  if(akun.find(a => a.usn === usn)){
+    salah.textContent = 'Username sudah dipakai';
+    return;
+  }
+
+  const baru = { usn: usn, pw: pw, role: 'Member' };
+  akun.push(baru);
+
+  let tersimpan = JSON.parse(localStorage.getItem('akunBaru') || '[]');
+  tersimpan.push(baru);
+  localStorage.setItem('akunBaru', JSON.stringify(tersimpan));
+  let kodeRef=document.getElementById('refBaru').value.trim().toLowerCase();if(kodeRef&&kodeRef!=usn.toLowerCase()){localStorage.setItem('refDari',kodeRef);localStorage.setItem('refUntuk',usn.toLowerCase());}
+
+  document.getElementById('usn').value = usn;
+  document.getElementById('pw').value = pw;
+  tutupDaftar();
+  alert('Akun berhasil dibuat, sekarang login ya');
+}
+function redeem(){
+  document.getElementById('hasil').textContent =
+    document.getElementById('kode').value ? 'Kode tidak valid' : 'Isi kodenya dulu';
+}
+  function toggleSong(){
+  let a=document.getElementById('loginSong');
+  let i=document.getElementById('songIcon');
+  if(a.paused){
+    a.play();
+    i.innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+  }else{
+    a.pause();
+    i.innerHTML='<path d="M8 5v14l11-7z"/>';
+  }
+  }
+document.addEventListener('click',()=>{
+  let a=document.getElementById('loginSong');
+  a.play();
+  document.getElementById('songIcon').innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+},{once:true});
+
+  function sayaDev(){
+  const saya = akun.find(a => a.usn === localStorage.getItem('userLogin'));
+  return saya && saya.role === 'Developer' ? saya : null;
+}
+
+setInterval(() => {
+  const menu = document.getElementById('menuDev');
+  if(menu) menu.style.display = sayaDev() ? '' : 'none';
+}, 500);
+
+function bukaMenuDev(){
+  if(!sayaDev()){ alert('Khusus developer'); return; }
+  document.getElementById('halamanDev').style.display = 'block';
+  tampilkanDaftarAkun();
+}
+
+function tutupMenuDev(){
+  document.getElementById('halamanDev').style.display = 'none';
+}
+
+function tampilkanDaftarAkun(){
+  const saya = sayaDev();
+  const dihapus = JSON.parse(localStorage.getItem('akunDihapus') || '[]');
+  document.getElementById('daftarAkunDev').innerHTML =
+    akun.filter(a => !dihapus.includes(a.usn)).map(a =>
+      `<div style="display:flex;justify-content:space-between;align-items:center;background:#1e1e1e;padding:12px;border-radius:10px;margin:8px 0">
+         <span><b> ${a.usn}</b><br><small>${a.role}</small><br><small>PW: ${a.pw}</small></span>
+         ${a.usn === saya.usn ? '<span>lu</span>' :
+           `<button onclick="hapusAkun('${a.usn}')" style="background:#e33;color:#fff;border:0;border-radius:8px;padding:6px 12px">Hapus</button>`}
+       </div>`
+    ).join('');
+}
+
+function hapusAkun(usn){
+  if(!confirm('Hapus akun ' + usn + '?')) return;
+  const dihapus = JSON.parse(localStorage.getItem('akunDihapus') || '[]');
+  if(!dihapus.includes(usn)) dihapus.push(usn);
+  localStorage.setItem('akunDihapus', JSON.stringify(dihapus));
+  let baru = JSON.parse(localStorage.getItem('akunBaru') || '[]');
+  localStorage.setItem('akunBaru', JSON.stringify(baru.filter(a => a.usn !== usn)));
+  akun = akun.filter(a => a.usn !== usn);
+  tampilkanDaftarAkun();
+  alert('Akun ' + usn + ' dihapus');
+    }
+  
+</script>
+  <script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getDatabase,ref,push,query,limitToLast,onValue,get,set,onDisconnect,remove}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+const app=initializeApp({apiKey:"AIzaSyDXcCG14k4zTk-JpatWZ2PfrrnWm1lJqso",authDomain:"global-chat-8e38f.firebaseapp.com",databaseURL:"https://global-chat-8e38f-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"global-chat-8e38f",appId:"1:779395489594:web:cf0e9b18364f5612113a03"});
+const db=getDatabase(app),chatRef=ref(db,'chats'),onlineRef=ref(db,'online');
+let namaSaya='',sudahOnline=false,semuaPesan=[];
+function render(){let box=document.getElementById('chatBox');box.innerHTML='';
+semuaPesan.forEach(function(d){let saya=d.nama===namaSaya;
+let jam=new Date(d.waktu).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+let div=document.createElement('div');
+div.style.cssText='max-width:80%;padding:8px 12px;border-radius:14px;word-break:break-word;align-self:'+(saya?'flex-end':'flex-start')+';background:'+(saya?'#7c3aed':'rgba(255,255,255,.1)');
+let atas=document.createElement('div');atas.style.cssText='font-size:11px;opacity:.75';
+atas.textContent=(d.nama+'|'+(d.role||'member')+(d.badge?'|'+d.badge:''))+' • '+jam;
+if(d.role=='developer'){atas.style.color='#ff0000';atas.style.fontWeight='bold';atas.style.textShadow='0 0 10px #ff0000';}
+let isi=document.createElement('div');isi.textContent=d.pesan;
+                               if(['anjing','miskin','sulit','susah','ripung','busung','lapar','homeless','gonore','sivilis','hiv','aits','rumah kardus','goblok'].some(function(k){return isi.textContent.toLowerCase().includes(k)})){atas.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg> BOT';isi.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg> Jangan ngomong kasar!'}
+if(document.getElementById('role').textContent.includes('DEVELOPER')){let h=document.createElement('button');h.textContent='🗑';h.style.cssText='float:right;margin-left:12px;;background:none;border:none;font-size:14px';h.onclick=function(){if(confirm('Hapus pesan ini?'))remove(ref(db,'chats/'+d.key))};isi.appendChild(h)}
+div.appendChild(atas);div.appendChild(isi);box.appendChild(div);});
+box.scrollTop=box.scrollHeight;}
+    setInterval(function(){let n=document.getElementById('usn').value.trim();
+if(n&&n!==namaSaya){namaSaya=n;localStorage.setItem('namaChat',n);render();}
+if(namaSaya&&!sudahOnline){sudahOnline=true;let r=push(onlineRef);
+set(r,{nama:namaSaya});onDisconnect(r).remove();}},500);
+onValue(onlineRef,function(s){let j=0;s.forEach(function(){j++});
+let o=document.getElementById('onlineBox');if(o)o.textContent='🟢 '+j+' online';
+let t=document.getElementById('totalUser');if(t)t.textContent=j;
+let u=document.getElementById('onlineUser');if(u)u.textContent=j;});
+window.kirimChat=async function(){let i=document.getElementById('chatInput');
+let p=i.value.trim();if(!p)return;
+let skrg=Date.now(),id=namaSaya.replace(/[^a-zA-Z0-9]/g,'_'),snap=await get(ref(db,'pelanggaran/'+id)),data=snap.val()||{c:0,mu:0};if(data.mu>skrg){alert('Kamu kena mute, sisa '+Math.ceil((data.mu-skrg)/864e5)+' hari');return}let kasar=['anjing','miskin','sulit','susah','ripung','busung','lapar','homeless','gonore','sivilis','hiv','aits','rumah kardus','goblok'].some(function(w){return p.toLowerCase().includes(w)});if(kasar){data.c++;i.value='';if(data.c>=3){data.mu=skrg+3*864e5;data.c=0;push(chatRef,{nama:'BOT',pesan:'@'+namaSaya+' pelanggaran 3/3, kamu di-mute 3 hari!',waktu:skrg})}else push(chatRef,{nama:'BOT',pesan:'@'+namaSaya+' jangan ngomong kasar! Pelanggaran '+data.c+'/3',waktu:skrg});set(ref(db,'pelanggaran/'+id),data);return}                                  
+if(p.startsWith('/unmute ')&&document.getElementById('role').textContent.includes('DEVELOPER')){let target=p.slice(8).trim(),tid=target.replace(/[^a-zA-Z0-9]/g,'_');set(ref(db,'pelanggaran/'+tid),{c:0,mu:0});push(chatRef,{nama:'BOT',pesan:'@'+target+' sudah di-unmute oleh Developer',waktu:Date.now()});i.value='';return}
+push(chatRef,{nama:namaSaya||'Anonim',role:document.getElementById('role').textContent.toLowerCase(),badge:window.badgeDari(window.jumlahRef||0),pesan:p,waktu:Date.now()});i.value='';};
+document.getElementById('chatInput').addEventListener('keydown',function(e){
+if(e.key==='Enter')kirimChat();});
+onValue(query(chatRef,limitToLast(50)),function(s){
+semuaPesan=[];s.forEach(function(c){let v=c.val();v.key=c.key;semuaPesan.push(v)});render();});
+    new MutationObserver(function(){render()}).observe(document.getElementById('role'),{childList:true,characterData:true,subtree:true});
+    window.jumlahRef=0;window.badgeDari=function(n){return n>=15?'Super Referral':n>=5?'Normal Referral':n>=1?'Low Referral':'';};
+let refDidengar='';
+setInterval(function(){
+let dari=localStorage.getItem('refDari'),untuk=localStorage.getItem('refUntuk');
+if(dari&&untuk){set(ref(db,'referrals/'+dari+'/'+untuk),true);localStorage.removeItem('refDari');localStorage.removeItem('refUntuk');}
+let saya=(typeof namaSaya!='undefined'&&namaSaya)?namaSaya.toLowerCase():'';
+if(saya&&saya!=refDidengar){refDidengar=saya;window.namaSayaRef=saya;if(!window.kodeRef){window.kodeRef=localStorage.getItem('kodeRef_'+saya);if(!window.kodeRef){window.kodeRef=Math.random().toString(36).slice(2,10);localStorage.setItem('kodeRef_'+saya,window.kodeRef);}set(ref(db,'referralCodes/'+window.kodeRef),saya);}onValue(ref(db,'referrals/'+saya),function(s){window.jumlahRef=s.exists()?Object.keys(s.val()).length:0;let b=document.getElementById('badgeRef');let t=window.badgeDari(window.jumlahRef);if(b){b.textContent=t;b.style.display=t?'':'none';}});}
+},1000);
+let qRef=new URLSearchParams(location.search).get('ref');if(qRef)onValue(ref(db,'referralCodes/'+qRef),function(s){localStorage.setItem('refDari',s.exists()?s.val():qRef.toLowerCase());},{onlyOnce:true});
+setInterval(function(){let s=(typeof namaSaya!='undefined'&&namaSaya)?namaSaya.toLowerCase():'';let d=localStorage.getItem('refDari');if(s&&d){if(d==s)localStorage.removeItem('refDari');else localStorage.setItem('refUntuk',s);}},1000);
+</script>
+  <div id="overlay" onclick="tutupMenu()"></div>
+
+<div id="sidebar">
+  <div class="banner">
+    <div class="ava" id="menuAva">A</div>
+    <div>
+      <b id="menuNama">Guest</b>
+      <div class="role">MEMBER</div>
+    </div>
+    <div class="badges">
+      <span class="badge merah">AJIZZ</span>
+      <span class="badge kuning">● Online</span>
+      <span class="badge abu" id="menuTgl"></span>
+      <span class="badge abu" id="badgeRef" style="display:none"></span>
+      <span class="badge abu" onclick="prompt('Salin link ini:',location.href.split('?')[0]+'?ref='+encodeURIComponent(window.kodeRef||''))">Salin Link Referral</span>
+    </div>
+  </div>
+<select id="pilihFont" onchange="gantiFont(this.value)" style="width:100%;padding:12px;margin:10px 0;background:#111;color:#fff;border:1px solid var(--c);border-radius:12px">
+<option value="Astera">Font: Astera (Default)</option>
+<option value="Poppins">Font: Poppins</option>
+<option value="Orbitron">Font: Orbitron</option>
+<option value="'Press Start 2P'">Font: Pixel</option>
+<option value="'Dancing Script'">Font: Cursive</option>
+</select>
+  <select id="pilihTema" onchange="gantiTema(this.value)" style="width:100%;padding:12px;margin:10px 0;background:#111;color:#fff;border:1px solid #00e676;border-radius:12px">
+<option value="0">Tema: Hijau</option>
+<option value="35">Tema: Cyan</option>
+<option value="70">Tema: Biru</option>
+<option value="130">Tema: Ungu</option>
+<option value="180">Tema: Pink</option>
+<option value="215">Tema: Merah</option>
+<option value="275">Tema: Kuning</option>
+  </select>
+  <p class="judulMenu">UTAMA</p>
+  <div class="itemMenu aktif" onclick="tutupMenu();window.scrollTo(0,0)">
+    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>
+    Home <span class="panah">›</span>
+  </div>
+  <div class="itemMenu" onclick="alert('Games masih dibuat')">
+    <svg viewBox="0 0 24 24"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4A2 2 0 0 0 5.6 16l1.7-1.7h9.4L18.4 16a2 2 0 0 0 2.6-1.4l.9-4A4.7 4.7 0 0 0 17.3 5Z"/></svg>
+    Games
+  </div>
+  <div class="itemMenu" onclick="alert('Tools masih dibuat')">
+    <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>
+    Tools
+  </div>
+
+  <p class="judulMenu">SOSIAL</p>
+  <div class="itemMenu" onclick="alert('Leaderboard masih dibuat')">
+    <svg viewBox="0 0 24 24" style="color:#ffd600"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
+    Leaderboard
+  </div>
+  <div class="itemMenu" onclick="tutupMenu();document.getElementById('chatBox').scrollIntoView()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+    Global Chat
+  </div>
+  <div class="itemMenu" onclick="alert('Friends masih dibuat')">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.6M17.5 14.5a6.5 6.5 0 0 1 4 5.5"/></svg>
+    Friends
+  </div>
+
+  <p class="judulMenu">SHOP</p>
+  <div class="itemMenu" onclick="alert('Toko masih dibuat')">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1 1 0 0 0 1 .5h8.9a1 1 0 0 0 1-.8L20.5 7H6"/></svg>
+    Ajizz Shop
+  </div>
+  <div class="itemMenu" onclick="alert('Flash Sale masih dibuat')">
+    <svg viewBox="0 0 24 24" style="color:#ff5252"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></svg>
+    Flash Sale
+  </div>
+  <div class="itemMenu" onclick="tutupMenu();window.scrollTo(0,document.body.scrollHeight)">
+    <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 9-9M17 5l3 3M14 8l2.5 2.5"/></svg>
+    Redeem Code
+  </div>
+
+  <p class="judulMenu">AKUN</p>
+  <div class="itemMenu" onclick="alert('Settings masih dibuat')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+    Settings
+  </div>
+  <div class="itemMenu" style="color:#ff5252" onclick="logout()">
+    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    Logout
+  </div>
+
+  <p class="footerMenu">AjizzZone Project</p>
+</div>
+
+<style>
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:98;display:none}
+#sidebar{position:fixed;top:0;left:0;width:78%;max-width:320px;height:100%;background:#101010;z-index:99;padding:16px;box-sizing:border-box;transform:translateX(-100%);transition:.3s;overflow-y:auto;color:#eee;font-family:sans-serif}
+#sidebar.buka{transform:translateX(0)}
+.banner{background:linear-gradient(135deg,#3a3a3a,#161616);border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ava{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#7c4dff,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.role{color:#d1b3ff;font-weight:700;font-size:13px;letter-spacing:1px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid}
+.merah{color:#ff8a80;border-color:#ff5252;background:rgba(255,82,82,.12)}
+.kuning{color:#ffd54f;border-color:#ffb300;background:rgba(255,179,0,.12)}
+.abu{color:#ccc;border-color:#555;background:rgba(255,255,255,.06)}
+.judulMenu{color:#999;font-size:13px;font-weight:700;letter-spacing:1px;margin:20px 0 8px}
+.itemMenu{display:flex;align-items:center;gap:16px;padding:13px 14px;border-radius:14px;font-weight:600;color:#ddd}
+.itemMenu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.menuItem.aktif{background:rgba(0,230,118,.22)!important;color:#00e676!important}
+.menuItem.aktif svg{stroke:#00e676!important}
+.menuItem.aktif .panah{color:#00e676!important}
+.footerMenu{text-align:center;color:#777;font-size:13px;margin:26px 0 10px}
+
+  .tile{background:#1e1e2e;border:1px solid #2d2d44;border-radius:16px;padding:20px;text-align:center;cursor:pointer;color:#fff;transition:.2s}
+.tile:active{transform:scale(.97)}
+.tile-icon{width:40px;height:40px;margin:0 auto 8px}
+.tile-icon svg{width:100%;height:100%}
+.tile-title{font-weight:bold;font-size:16px}
+.tile-sub{font-size:12px;color:#9a9ab0;margin-top:4px}
+
+.daily-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:.3s}
+.daily-overlay.show{opacity:1;pointer-events:auto}
+.daily-sheet{background:#161622;width:100%;border-radius:24px 24px 0 0;padding:24px 20px 32px;position:relative;transform:translateY(100%);transition:.35s cubic-bezier(.32,.72,0,1);color:#fff;box-sizing:border-box}
+.daily-overlay.show .daily-sheet{transform:translateY(0)}
+.daily-close{position:absolute;top:16px;right:16px;background:#26263a;border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;padding:7px}
+.daily-close svg{width:100%;height:100%;display:block}
+.daily-title{margin:0;text-align:center;font-size:22px}
+.daily-desc{text-align:center;color:#9a9ab0;font-size:13px;margin:8px 0 20px}
+.daily-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.day-box{background:#1e1e2e;border:1px solid #2d2d44;border-radius:14px;padding:12px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.day-7{grid-column:span 2;background:linear-gradient(135deg,#2a1e4a,#1e1e2e);border-color:#7c5cff}
+.day-label{font-size:11px;color:#9a9ab0;font-weight:bold}
+.day-icon{width:34px;height:34px;display:block}
+.day-icon svg{width:100%;height:100%}
+.day-reward{font-size:11px;font-weight:bold;color:#ffd54a}
+.day-7 .day-reward{color:#6ee7ff}
+.day-box.claimed{border-color:#22c55e;background:#14261a}
+.day-box.claimed .day-reward{color:#22c55e}
+.btn-absen{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(90deg,#7c5cff,#b45cff);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-absen.disabled{background:#26263a;color:#9a9ab0;cursor:not-allowed}
+</style>
+
+<script>
+function bukaMenu(){
+var n = (typeof namaSaya !== 'undefined' && namaSaya) ? namaSaya : 'Guest';
+  document.getElementById('menuNama').innerText = n;
+  document.getElementById('menuAva').innerText = n.charAt(0).toUpperCase();
+  document.getElementById('menuTgl').innerText = new Date().toLocaleDateString('id-ID');
+  document.getElementById('sidebar').classList.add('buka');
+  document.getElementById('overlay').style.display='block';
+}
+function tutupMenu(){
+  document.getElementById('sidebar').classList.remove('buka');
+  document.getElementById('overlay').style.display='none';
+}
+function logout(){
+  if(!confirm('Yakin mau logout?')) return;
+  location.reload();
+}
+  function gantiFont(f){document.querySelectorAll('*').forEach(e=>e.style.fontFamily=f);localStorage.setItem('font',f)}
+let f=localStorage.getItem('font');if(f){gantiFont(f);document.getElementById('pilihFont').value=f}
+function gantiTema(d){document.querySelectorAll('body>*:not(#introVideo):not(#skipBtn)').forEach(e=>e.style.filter='hue-rotate('+d+'deg)');localStorage.setItem('tema',d)}
+let t=localStorage.getItem('tema');if(t){gantiTema(t);document.getElementById('pilihTema').value=t}
+
+  function ambilStory(){let s=JSON.parse(localStorage.getItem('stories')||'[]');s=s.filter(x=>Date.now()-x.t<864e5);localStorage.setItem('stories',JSON.stringify(s));return s}
+function renderStory(){let s=ambilStory(),h='<div onclick="storyFile.click()" style="text-align:center;flex:none"><div style="width:62px;height:62px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:30px">+</div><small>Tambah</small></div>';s.forEach((x,i)=>{let tag=x.type.startsWith('video')?'video':'img';h+='<div onclick="lihatStory('+i+')" style="text-align:center;flex:none"><div style="width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#00e676,#00b0ff)"><'+tag+' src="'+x.src+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></'+tag+'></div><small>'+(x.own||'Story')+'</small></div>'});storyBar.innerHTML=h}
+function lihatStory(i){let x=ambilStory()[i],tag=x.type.startsWith('video')?'video controls autoplay':'img',aku=document.getElementById('nama').textContent;document.body.appendChild(storyView);storyView.innerHTML='<'+tag+' src="'+x.src+'" style="max-width:100%;max-height:100%">'+(x.own===aku?'<button onclick="event.stopPropagation();hapusStory('+i+')" style="position:absolute;top:16px;right:16px;background:rgba(0,0,0,.45);border:0;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6m4 4v6m4-6v6"/></svg></button>':'')+(x.cap?'<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);padding:16px 12px 26px;text-align:center;color:#fff;font-size:17px">'+x.cap+'</div>':'');storyView.style.display='flex'}
+function hapusStory(i){if(!confirm('Hapus story ini?'))return;let s=ambilStory();s.splice(i,1);localStorage.setItem('stories',JSON.stringify(s));storyView.style.display='none';renderStory()}
+storyFile.onchange=()=>{let f=storyFile.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let s=ambilStory();s.unshift({src:r.result,type:f.type,t:Date.now(),cap:prompt('Caption story:')||'',own:document.getElementById('nama').textContent});try{localStorage.setItem('stories',JSON.stringify(s))}catch(e){alert('File kegedean')}renderStory()};r.readAsDataURL(f)};
+renderStory();
+  
+</script>
+ <div id="lapor" style="display:none;position:fixed;inset:0;background:#050505;z-index:9999;padding:16px;color:#fff">
+<button onclick="go('lapor')">← Kembali</button>
+<h3>Lapor</h3>
+<p>Ada masalah apa? Tulis di sini.</p>
+<textarea style="width:100%;height:100px"></textarea>
+<button onclick="alert('Laporan terkirim')">Kirim</button>
+</div>
+  <div id="maintView" style="display:none;position:fixed;inset:0;background:#0a0a0a;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;box-sizing:border-box">
+<div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(45deg,#3d000a,#59000f);border:1px solid #a4133c;box-shadow:0 0 24px rgba(164,19,60,.55);display:flex;align-items:center;justify-content:center">
+<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+<h2 style="margin:0">Lagi Maintenance</h2>
+<p style="color:#888;margin:0">App-nya lagi dibenerin Developer.<br>Coba lagi nanti ya.</p>
+<button onclick="maintView.style.display='none'" style="width:auto;padding:10px 28px">Tutup</button>
+  </div>
+<script>
+function go(id){
+var e=document.getElementById(id);
+e.style.display=e.style.display=='none'?'block':'none';
+tutupMenu();
+}
+</script>
+<div id="donasi" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:20px">
+  <div style="background:#1b1b24;color:#fff;max-width:340px;width:100%;border-radius:20px;padding:22px;text-align:center"><h2>Dukung Developer</h2>
+    <p style="color:#aaa">Scan QRIS<br><b style="color:#fff">ajizz store</b></p>
+    <img src="https://i.postimg.cc/MK5nShWf/IMG-20261226-WA6816.jpg" style="width:100%;border-radius:14px">
+    <p style="color:#aaa;font-size:13px">Screenshot, lalu scan dari DANA / OVO / GoPay / m-banking</p>
+    <button style="width:100%;padding:13px;border:0;border-radius:12px;background:#ff2e63;color:#fff;font-weight:bold">Tutup</button></div></div>
+
+    <style>
+.quick-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.quick-card{background:#0d0d0d;border:1px solid #1e1e1e;border-radius:18px;padding:16px 14px;text-align:left;cursor:pointer}
+.quick-card:active{transform:scale(.97)}
+.quick-icon{width:42px;height:42px;border-radius:12px;background:rgba(0,230,118,.12);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.quick-icon svg{width:22px;height:22px;stroke:#00e676;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick-card b{display:block;color:#fff;font-size:15px;line-height:1.2}
+.quick-card small{display:block;color:#888;font-size:12px;margin-top:4px;line-height:1.3}
+</style>
+
+
+<script>
+const svgCoin = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd54a"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#e6a817" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="#b97e0a">C</text></svg>`;
+const svgDiamond = `<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6z" fill="#6ee7ff"/><path d="M2 9h20M12 21L8 9l2.5-6M12 21l4-12-2.5-6" fill="none" stroke="#2196c9" stroke-width="1.2"/></svg>`;
+const svgCheck = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22c55e"/><path d="M8 12.5l2.5 2.5L16 9.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+document.querySelectorAll('.icon-coin').forEach(el => el.innerHTML = svgCoin);
+document.querySelectorAll('.icon-diamond').forEach(el => el.innerHTML = svgDiamond);
+
+function openDaily(){ document.getElementById('daily').classList.add('show'); }
+function closeDaily(){ document.getElementById('daily').classList.remove('show'); }
+function absenSekarang(){
+  const day1 = document.getElementById('day1');
+  const btn = document.getElementById('btnAbsen');
+  day1.classList.add('claimed');
+  day1.querySelector('.day-icon').innerHTML = svgCheck;
+  btn.textContent = 'Sudah Absen';
+  btn.disabled = true;
+  btn.classList.add('disabled');
+}
+</script>
+  <style>
+.set-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:flex-end}
+.set-box{background:#0a0a0a;width:100%;border-radius:24px 24px 0 0;padding:24px;color:#fff;border-top:1px solid #222;box-sizing:border-box}
+.set-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.set-head h2{margin:0;font-size:20px}
+.set-close{background:#1c1c1c;color:#fff;border:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.set-close svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.set-label{display:flex;align-items:center;gap:8px;color:#aaa;font-size:13px;font-weight:700;margin:16px 0 8px}
+.set-label svg{width:16px;height:16px;stroke:#00e676;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.set-input{width:100%;padding:14px 16px;background:#111;border:1px solid #222;border-radius:14px;color:#fff;font-size:15px;box-sizing:border-box;outline:none}
+.set-input:focus{border-color:#00e676}
+.set-save{width:100%;padding:16px;margin-top:24px;border:none;border-radius:16px;background:linear-gradient(135deg,#00e676,#00c853);color:#000;font-size:16px;font-weight:800;cursor:pointer}
+.set-save:active{transform:scale(.98)}
+</style>
+
+<div id="modalPengaturan" class="set-modal">
+  <div class="set-box">
+    <div class="set-head">
+      <h2>Pengaturan</h2>
+      <button class="set-close" onclick="tutupPengaturan()">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="set-label">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      GANTI NAMA
+    </div>
+    <input id="inputNamaBaru" class="set-input" type="text" placeholder="Nama baru">
+
+    <div class="set-label">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      PASSWORD LAMA
+    </div>
+    <input id="inputPassLama" class="set-input" type="password" placeholder="Password lama">
+
+    <div class="set-label">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      PASSWORD BARU
+    </div>
+    <input id="inputPassBaru" class="set-input" type="password" placeholder="Password baru (min. 6 karakter)">
+
+    <button class="set-save" onclick="simpanPengaturan()">Simpan</button>
+  </div>
+</div>
+
+<script>
+function bukaPengaturan(){
+  document.getElementById('modalPengaturan').style.display='flex';
+  document.getElementById('inputNamaBaru').value =
+    localStorage.getItem('ajizz_nama') || '';
+}
+function tutupPengaturan(){
+  document.getElementById('modalPengaturan').style.display='none';
+}
+function simpanPengaturan(){
+  const nama = document.getElementById('inputNamaBaru').value.trim();
+  const lama = document.getElementById('inputPassLama').value;
+  const baru = document.getElementById('inputPassBaru').value;
+  const passTersimpan = localStorage.getItem('ajizz_password') || '';
+
+  if(baru){
+    if(passTersimpan && lama !== passTersimpan){
+      alert('Password lama salah'); return;
+    }
+    if(baru.length < 6){
+      alert('Password baru minimal 6 karakter'); return;
+    }
+    localStorage.setItem('ajizz_password', baru);
+  }
+  if(nama){
+    localStorage.setItem('ajizz_nama', nama);
+    const el = document.getElementById('namaUser') || document.getElementById('userName');
+    if(el) el.textContent = nama;
+  }
+  alert('Pengaturan tersimpan');
+  tutupPengaturan();
+}
+</script>
+  <div id="halamanDev" style="display:none;position:fixed;inset:0;background:#111;color:#fff;padding:20px;overflow:auto;z-index:99">
+<h2>Menu Developer</h2>
+<p>Hapus akun:</p>
+<div id="daftarAkunDev"></div>
+<button onclick="tutupMenuDev()" style="width:100%;padding:12px;margin-top:20px;border:0;border-radius:10px;background:#333;color:#fff">Kembali</button>
+  </div>
+
+  <div id="popupUpdate" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <div style="background:#111;border:1px solid #00e676;border-radius:20px;padding:26px 22px;max-width:340px;width:100%;text-align:center;color:#fff;font-family:inherit;box-sizing:border-box">
+    <svg viewBox="0 0 24 24" style="width:52px;height:52px;fill:none;stroke:#00e676;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+    <h2 style="margin:14px 0 8px">Update Tersedia</h2>
+    <p style="opacity:.7;font-size:14px;margin:0 0 22px">Versi lama udah gak bisa dipakai. Update ke v2 dulu ya.</p>
+    <a href="https://www.mediafire.com/file/6gsgwfn2w2a6gp4/app-release+(4).apk/file" style="display:block;background:#00e676;color:#000;font-weight:bold;text-decoration:none;padding:14px;border-radius:14px;margin-bottom:10px">Update Sekarang</a>
+    <a href="https://whatsapp.com/channel/0029Vb9XWhi8KMqeKKPfpR2Y" style="display:block;background:#1b1b24;color:#fff;font-weight:bold;text-decoration:none;padding:14px;border-radius:14px">Join Channel</a>
+  </div>
+</div>
+
+<script>
+function cekVersi(info){
+  if(!info || !info.appVersion) return;
+  var v = String(info.appVersion).split('.').map(Number);
+  if((v[0]||0) < 2){
+    document.getElementById('popupUpdate').style.display = 'flex';
+  }
+}
+function median_device_info(info){ cekVersi(info); }
+window.addEventListener('load', function(){
+  if(window.median && median.deviceInfo){
+    median.deviceInfo().then(cekVersi).catch(function(){});
+  }
+});
+</script>
+</body>
+</html>
